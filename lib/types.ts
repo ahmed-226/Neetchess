@@ -19,7 +19,7 @@ export interface Problem {
   solution: string[];
   /** Alternative accepted lines (same SAN alternation), e.g. T09's second mate in 2. */
   altSolutions?: string[][];
-  /** Lichess puzzle theme tags (see 04-tactics.md §6). */
+  /** Lichess puzzle theme tags (see 04-tactics.md section 6). */
   themes: string[];
   phase: "opening" | "middlegame" | "endgame" | "fundamentals";
   level: Level;

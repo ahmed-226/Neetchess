@@ -359,7 +359,7 @@ export const DEMOS: LessonDemo[] = [
     highlightsByStep: { 0: ["a8"] },
     arrowsByStep: { 0: [{ from: "e3", to: "c5", color: "rgba(220,38,38,0.9)" }] },
   },
-  // ---------------- Fundamentals: visual gaps (§1 board, §2 movement, §3 castling, §4 check, §7 notation) ----------------
+  // ---------------- Fundamentals: visual gaps (section 1 board, section 2 movement, section 3 castling, section 4 check, section 7 notation) ----------------
   {
     id: "demo-fund-coords",
     lesson: "fundamentals",
@@ -463,10 +463,10 @@ export const DEMOS: LessonDemo[] = [
     startFen: "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
     moves: [],
     captions: [
-      "This FEN ('rnbqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3') describes the board above: piece placement rank 8 → 1 (digits = empty squares), White to move, both sides retain castling rights (KQkq), no en-passant square, halfmove clock 2, fullmove 3. Every puzzle on this site starts from a FEN like this.",
+      "This FEN ('r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3') describes the board above: piece placement rank 8 → 1 (digits = empty squares), White to move, both sides retain castling rights (KQkq), no en-passant square, halfmove clock 2, fullmove 3. Every puzzle on this site starts from a FEN like this.",
     ],
   },
-  // ---------------- Checkmate Patterns: basic mate + remaining named patterns (§1–§3) ----------------
+  // ---------------- Checkmate Patterns: basic mate + remaining named patterns (section 1–section 3) ----------------
   {
     id: "demo-mates-kq",
     lesson: "checkmate-patterns",
@@ -495,12 +495,12 @@ export const DEMOS: LessonDemo[] = [
     id: "demo-mates-boden",
     lesson: "checkmate-patterns",
     afterHeading: "Named mating patterns",
-    title: "Double-bishop mate (Boden-style crossfire)",
+    title: "Double-bishop mate",
     startFen: "7k/7p/4BP2/4B3/8/8/8/6K1 w - - 0 1",
     moves: ["f7#"],
     captions: [
       "Two bishops cross-fire: Be5 aims along the e5–h8 diagonal, Be6 covers g8. The black king on h8 is hemmed in by its own pawn on h7.",
-      "f7# — the pawn steps forward, uncovering Be5's diagonal check (a discovered mate). g7 is now covered by the bishop, g8 by the second bishop, h7 by his own pawn — Boden's-mate geometry: two bishops, two diagonals, no luft.",
+      "f7# — the pawn steps forward, uncovering Be5's diagonal check (a discovered mate). g7 is now covered by the bishop, g8 by the second bishop, h7 by his own pawn — two bishops, two diagonals, no luft.",
     ],
   },
   {
@@ -549,7 +549,7 @@ export const DEMOS: LessonDemo[] = [
     startFen: "5rk1/5ppp/8/8/8/B2B1N2/8/3QK3 w - - 0 1",
     moves: ["Bxh7+", "Kxh7", "Ng5+", "Kg8", "Qd3", "Rd8", "Qh7#"],
     captions: [
-      "Greek gift ingredients (see §3): bishop ready to capture h7, knight ready for g5, queen able to reach the h7/d3 area — and crucially NO black defender (like a knight on f6) covering h7. Press Play.",
+      "Greek gift ingredients : bishop ready to capture h7, knight ready for g5, queen able to reach the h7/d3 area — and crucially NO black defender (like a knight on f6) covering h7. Press Play.",
       "Bxh7+! — the classic bishop sacrifice on h7.",
       "Kxh7 — king captures the bishop. Taking is natural... and fatal.",
       "Ng5 — knight covers h7 (and f7) for the coming queen mate.",
@@ -559,7 +559,7 @@ export const DEMOS: LessonDemo[] = [
       "Qh7# — queen mates on h7, protected by the knight on g5. The Greek gift works only when its conditions hold — always count attackers/defenders around the king first.",
     ],
   },
-  // ---------------- Tactics: every remaining motif (§1.1, §2, §4) ----------------
+  // ---------------- Tactics: every remaining motif (section 1.1, section 2, section 4) ----------------
   {
     id: "demo-tac-hanging",
     lesson: "tactics",
@@ -568,7 +568,7 @@ export const DEMOS: LessonDemo[] = [
     startFen: "4k3/8/8/3q4/8/8/8/3RK3 w - - 0 1",
     moves: ["Rxd5"],
     captions: [
-      "§1.1 hanging pieces: count attackers vs defenders. The queen on d5 is attacked by Rd1 and defended by nobody.",
+      "Hanging pieces: count attackers vs defenders. The queen on d5 is attacked by Rd1 and defended by nobody.",
       "Rxd5 — free queen. The habit to build: before every move ask 'what is hanging — theirs and mine?'",
     ],
   },
@@ -591,13 +591,19 @@ export const DEMOS: LessonDemo[] = [
     lesson: "tactics",
     afterHeading: "2.3 Decoy",
     title: "Decoy: queen sacrifice lures the rook to smother its own king",
-    startFen: "r3Q1rk/6pp/8/4N3/2B5/8/8/6K1 w - - 0 1",
-    moves: ["Qxg8+", "Rxg8", "Nf7#"],
+    startFen: "5rk1/6pp/8/6N1/4Q3/8/8/6K1 w - - 0 1",
+    moves: ["Qd5+", "Kh8", "Nf7+", "Kg8", "Nh6+", "Kh8", "Qg8+", "Rxg8", "Nf7#"],
     captions: [
-      "Decoy/attraction (Philidor's legacy pattern): lure the defender onto a square where it becomes a liability. Bc4 guards g8, so the king cannot capture there.",
-      "Qxg8+! — queen sacrifice decoys the a8 rook to g8 (Kxg8 is illegal: Bc4 defends g8).",
-      "Rxg8 — rook recaptures... and now stands on g8, smothering its own king.",
-      "Nf7# — knight mate: the king is smothered by his own rook on g8 and pawns on g7/h7 (Philidor's legacy).",
+      "Decoy/attraction (Philidor's legacy): lure a defender onto a square where it becomes a liability. First the checks drive the king into the corner — then the decoy sacrifice.",
+      "Qd5+! — queen check drives the king toward h8.",
+      "Kh8 — king in the corner. The knight checks begin.",
+      "Nf7+! — knight check. Alone it only shuffles the king (next move).",
+      "Kg8 — king escapes back to g8. A decoy is needed to finish him.",
+      "Nh6+! — knight checks again from h6.",
+      "Kh8 — forced back to h8 (f8 is his own rook, f7 covered by Qd5).",
+      "Qg8+!! — THE DECOY: queen offers herself on g8, luring the rook onto the king's escape square.",
+      "Rxg8 — rook captures the queen and lands on g8 — now smothering its own king.",
+      "Nf7# — smothered mate (Philidor's legacy). The decoy didn't win material; it placed the defender where it does the mating side's job.",
     ],
   },
   {
@@ -767,7 +773,7 @@ export const DEMOS: LessonDemo[] = [
       ],
     },
   },
-  // ---------------- Openings: the classic traps of §5 ----------------
+  // ---------------- Openings: the classic traps of section 5 ----------------
   {
     id: "demo-open-fools",
     lesson: "openings",
@@ -778,7 +784,7 @@ export const DEMOS: LessonDemo[] = [
     captions: caps(["f3", "e5", "g4", "Qh4#"], "Fool's mate — mate in 2, the shortest possible game. Watch the f- and g-pawn moves open the h4-e1 diagonal.", {
       1: "1.f3 — weakens e1's diagonal defenders... and wastes a tempo.",
       3: "2.g4 — opens the h4-e1 diagonal completely.",
-      4: "2...Qh4# — checkmate. Lesson (from §5): never open the king's diagonal with f- and g-pawn moves.",
+      4: "2...Qh4# — checkmate. Lesson : never open the king's diagonal with f- and g-pawn moves.",
     }),
   },
   {
@@ -807,7 +813,7 @@ export const DEMOS: LessonDemo[] = [
       6: "3...Nxe4? — greedy; the pawn was poisoned.",
       7: "4.Qe2! — attacks the knight AND loads the e-file behind it.",
       8: "4...Nf6?? — knight retreats, but now...",
-      9: "5.Nc6+! — discovered check from Qe2, and the knight attacks the queen on d8. Black must answer check — the queen falls. (From §5.)",
+      9: "5.Nc6+! — discovered check from Qe2, and the knight attacks the queen on d8. Black must answer check — the queen falls.",
     }),
   },
   {
@@ -820,7 +826,7 @@ export const DEMOS: LessonDemo[] = [
     captions: caps(["d4", "d5", "c4", "e5", "dxe5", "d4", "e3", "Bb4+", "Bd2", "dxe3", "Bxb4", "exf2+", "Ke2", "fxg1=N+"], "Lasker trap (Albin Counter-Gambit): the pawn marches to g1 — and underpromotes to a KNIGHT with check. Press Play.", {
       10: "5...dxe3 — the passed pawn pushes on (6.Bxb4 exf2+ is coming).",
       12: "6...exf2+ — pawn reaches f2 with check.",
-      14: "7...fxg1=N+! — underpromotion to a knight WITH check wins the rook and leaves Black clearly better (about +5, per §5). Knight-promotion forks/checks are a classic endgame weapon.",
+      14: "7...fxg1=N+! — underpromotion to a knight WITH check wins the rook and leaves Black clearly better (about +5). Knight-promotion forks/checks are a classic endgame weapon.",
     }),
   },
   {
@@ -834,7 +840,7 @@ export const DEMOS: LessonDemo[] = [
       11: "6.Bb3 — bishop retreats to b3. It looks safe... it isn't.",
       16: "9...c5 — the cage is being built: pawns a6, b5, c5 now squeeze the bishop's diagonals.",
       19: "10.Qc6+ — White tries to win a tempo with check, but it only loses time.",
-      22: "11...c4! — the trap closes (per §5): the bishop on b3 is trapped by its own pawn cage and will be lost.",
+      22: "11...c4! — the trap closes : the bishop on b3 is trapped by its own pawn cage and will be lost.",
     }),
   },
   {
@@ -848,11 +854,11 @@ export const DEMOS: LessonDemo[] = [
       11: "6.Nxd5? — greedy: knight takes the d5 pawn. It looks free...",
       12: "6...Nxd5 — knight recaptures (the d7 knight was defending from afar).",
       14: "7...Bb4+! — check, and the Bg5 bishop must capture on d8 to stop mate threats...",
-      18: "8...Kxd8 — Black ends a piece up for a pawn. Lesson (§5): White's greedy 6.Nxd5? loses a piece — count defenders before grabbing.",
+      18: "8...Kxd8 — Black ends a piece up for a pawn. Lesson: White's greedy 6.Nxd5? loses a piece — count defenders before grabbing.",
     }),
   },
 
-  // ---------------- Middlegame: remaining must-visual concepts (§2–§5) ----------------
+  // ---------------- Middlegame: remaining must-visual concepts (section 2–section 5) ----------------
   {
     id: "demo-mid-badbishop",
     lesson: "middlegame",
@@ -880,7 +886,7 @@ export const DEMOS: LessonDemo[] = [
     startFen: "3qk3/8/8/3p4/3P4/8/8/3R1K2 w - - 0 1",
     moves: [],
     captions: [
-      "Isolated queen pawn: the d4 pawn has no friendly pawns on c3/e3 beside it — it can only be defended by pieces (Rd1 supports it). Black's pawn on d5 blockades it (highlighted). Per §3: the IQP side plays actively (piece play, kingside attack); the opponent blockades d5, trades pieces, and plays for the endgame.",
+      "Isolated queen pawn: the d4 pawn has no friendly pawns on c3/e3 beside it — it can only be defended by pieces (Rd1 supports it). Black's pawn on d5 blockades it (highlighted). The plan: the IQP side plays actively (piece play, kingside attack); the opponent blockades d5, trades pieces, and plays for the endgame.",
     ],
     highlightsByStep: { 0: ["d5", "d4"] },
     arrowsByStep: { 0: [{ from: "d1", to: "d4", color: "rgba(5,150,105,0.9)" }] },
@@ -893,7 +899,7 @@ export const DEMOS: LessonDemo[] = [
     startFen: "rnbqkbnr/pp2pppp/2p1p3/3p4/3P4/4P3/PPP2PPP/RNBQKBNR w KQkq - 0 5",
     moves: ["b4", "a6", "b5", "cxb5"],
     captions: [
-      "Carlsbad structure (from the Queen's Gambit Exchange): White's queenside minority (a/b pawns) attacks Black's majority pawn on c6. The plan (§3): minority attack — b2-b4-b5 creates a weakness on c6.",
+      "Carlsbad structure (from the Queen's Gambit Exchange): White's queenside minority (a/b pawns) attacks Black's majority pawn on c6. The plan: minority attack — b2-b4-b5 creates a weakness on c6.",
       "b4! — the minority pawn pair advances.",
       "a6 — Black tries to stop b5 (pawn a6 also attacks b5).",
       "b5! — pawn reaches b5, attacking c6. Black cannot ignore the weakness forming.",
@@ -917,7 +923,7 @@ export const DEMOS: LessonDemo[] = [
     ],
   },
 
-  // ---------------- Endgames: opposition, outside pawn, rook behind pawn (§2–§3) ----------------
+  // ---------------- Endgames: opposition, outside pawn, rook behind pawn (section 2–section 3) ----------------
   {
     id: "demo-end-opposition",
     lesson: "endgames",
@@ -937,7 +943,7 @@ export const DEMOS: LessonDemo[] = [
     title: "Outside passed pawn: decoy the king away",
     startFen: "8/8/3k4/8/P3P3/8/8/4K3 w - - 0 1",
     moves: ["a5", "Kc5", "e5", "Kb4", "e6", "Kxa5", "e7", "Kb5", "e8=Q"],
-    captions: caps(["a5", "Kc4", "e5", "Kb4", "e6", "Kxa5", "e7", "Kb5", "e8=Q"], "Outside passed pawn (§3.4): create a passed pawn far from the action to decoy the enemy king away from the real passed pawn. Press Play.", {
+    captions: caps(["a5", "Kc4", "e5", "Kb4", "e6", "Kxa5", "e7", "Kb5", "e8=Q"], "Outside passed pawn: create a passed pawn far from the action to decoy the enemy king away from the real passed pawn. Press Play.", {
       1: "a5! — the outside passed pawn advances, dragging the black king toward the queenside.",
       6: "Kxa5 — king captures the decoy... while the real pawn marches on the other wing.",
       9: "e8=Q — the e-pawn promotes. One king cannot stop pawns on opposite wings: that is the whole point of the outside passer.",
@@ -956,6 +962,121 @@ export const DEMOS: LessonDemo[] = [
       "Kd7 — black king tries to approach the pawn.",
       "e6! — pawn advances again; the rook on e1 still supports it along the file (the king cannot capture). Behind = active forever, whatever happens.",
       "Kd8 — king driven off. The rook-behind-pawn principle keeps full activity no matter how far the pawn goes.",
+    ],
+  },
+  // ---------------- Checkmate Patterns: true Boden + Scholar/Fool (section 2 table) ----------------
+  {
+    id: "demo-mates-boden-true",
+    lesson: "checkmate-patterns",
+    afterHeading: "Named mating patterns",
+    title: "Boden's mate: two bishops cross-fire on c8",
+    startFen: "2k5/2ppB3/2P1B3/8/8/8/8/KR6 w - - 0 1",
+    moves: ["Bxd7#"],
+    captions: [
+      "Boden's mate (named patterns table): two bishops cross-fire along two diagonals while the king on c8 is hemmed in by its OWN pawn on c7. Be7 covers the d8 escape square, Rb1 covers the b-file escapes (b7/b8), and the pawn on c6 defends d7.",
+      "Bxd7# — bishop captures the d7 pawn with check: Kxd7 is illegal (c6 pawn guards d7), d8 is covered by Be7, b7/b8 by Rb1, and c7 is occupied by Black's own pawn. Cross-fire complete — the classic Boden geometry.",
+    ],
+  },
+  {
+    id: "demo-mates-scholars",
+    lesson: "checkmate-patterns",
+    afterHeading: "Named mating patterns",
+    title: "Scholar's mate",
+    startFen: START,
+    moves: ["e4", "e5", "Qh5", "Nc6", "Bc4", "Nf6", "Qxf7#"],
+    captions: caps(["e4", "e5", "Qh5", "Nc6", "Bc4", "Nf6", "Qxf7#"], "Scholar's mate (named patterns table): queen + bishop attack f7 — the weakest square before castling. Press Play.", {
+      7: "Qxf7# — mate: the queen is protected by Bc4, and the king on e8 is boxed in by its own pieces. (In the Openings lesson you'll see the defence: ...Nf6 doesn't guard f7 — ...g6 or ...Qe7 do.)",
+    }),
+  },
+  {
+    id: "demo-mates-fools",
+    lesson: "checkmate-patterns",
+    afterHeading: "Named mating patterns",
+    title: "Fool's mate: the fastest mate in chess",
+    startFen: START,
+    moves: ["f3", "e5", "g4", "Qh4#"],
+    captions: caps(["f3", "e5", "g4", "Qh4#"], "Fool's mate (named patterns table): the quickest mate possible (Black's queen on h4 after 1.f3 e5 2.g4). Press Play.", {
+      4: "Qh4# — mate along the h4-e1 diagonal that the f3/g4 pawn moves fatally weakened. The lesson: never open your king's diagonal without a reason.",
+    }),
+  },
+
+  // ---------------- Checkmate Patterns section 3: mating attack ideas (all previously text-only) ----------------
+  {
+    id: "demo-mates-lasker",
+    lesson: "checkmate-patterns",
+    afterHeading: "Mating attack ideas",
+    title: "Lasker's double bishop sacrifice",
+    startFen: "5rk1/5ppp/4N3/4B1N1/8/3B4/3Q4/K2R4 w - - 0 1",
+    moves: ["Bxh7+", "Kh8", "Bxg7#"],
+    captions: [
+      "Lasker's double bishop sacrifice: bishops on d3/e5 capture on h7 and g7 (often followed by a rook/queen assault in other positions — here the second capture is mate by force). Both bishops smash the pawn shield around the king. Press Play.",
+      "Bxh7+! — first bishop captures on h7 with check. Kxh7 is illegal: Ng5 guards h7.",
+      "Kh8 — king retreats to the corner (f8 is his own rook, g8 is covered by Bh7).",
+      "Bxg7# — second bishop captures on g7, checkmate: Kxg7 is illegal (Ne6 guards g7), g8 is covered by the h7 bishop, f8 is occupied by his own rook. Two bishops spent, pawn shield gone, king mated in the corner.",
+    ],
+  },
+  {
+    id: "demo-mates-philidor",
+    lesson: "checkmate-patterns",
+    afterHeading: "Mating attack ideas",
+    title: "Philidor's legacy: queen sacrifice to smothered mate",
+    startFen: "5rk1/6pp/8/6N1/4Q3/8/8/6K1 w - - 0 1",
+    moves: ["Qd5+", "Kh8", "Nf7+", "Kg8", "Nh6+", "Kh8", "Qg8+", "Rxg8", "Nf7#"],
+    captions: [
+      "Philidor's legacy — the full smothered-mate mechanism: queen and knight checks drive the king into the corner, then the queen sacrifice decoys the rook to g8, where it smothers its OWN king. Press Play.",
+      "Qd5+! — queen checks along the d5–g8 diagonal, driving the king into the corner.",
+      "Kh8 — king forced to h8. Now the knight checks begin.",
+      "Nf7+! — knight check (it attacks h8). On its own it achieves little — watch.",
+      "Kg8 — king escapes back to g8 (h7/g7 are his own pawns). Knight checks alone just shuffle him back and forth.",
+      "Nh6+! — knight checks again from h6.",
+      "Kh8 — forced back to h8 (f8 is his own rook; f7 is covered by Qd5).",
+      "Qg8+!! — THE sacrifice: the queen offers herself on g8. This is the move that makes the smother possible.",
+      "Rxg8 — rook captures the queen... and lands on g8, sealing the king's last escape square with his own piece.",
+      "Nf7# — smothered mate at last: king hemmed in by his own rook (g8) and pawns (g7, h7). Without the rook landing on g8, the knight checks would only shuffle the king forever — the sacrifice creates the smother.",
+    ],
+  },
+  {
+    id: "demo-mates-rooklift",
+    lesson: "checkmate-patterns",
+    afterHeading: "Mating attack ideas",
+    title: "Rook lift: Ra3–h3 brings the rook to the attack",
+    startFen: "5rk1/p4ppp/8/7Q/8/8/8/R5K1 w - - 0 1",
+    moves: ["Ra3", "a6", "Rh3", "g6", "Qxh7#"],
+    captions: [
+      "Rook lift: Ra3–h3 brings a rook across to the kingside attack. Quiet moves (c.f. the Tactics lesson) — no checks, just rerouting the rook to where the king lives. Press Play to the mate.",
+      "Ra3! — rook lift begins: from a1 toward h3, aiming at h7.",
+      "a6 — Black makes a waiting move; the threat is building quietly.",
+      "Rh3! — rook arrives behind Qh5 on the h-file. Threat: Qxh7# — the queen capture on h7 guarded up the h-file by the lifted rook.",
+      "g6 — pawn attacks the queen... but it is too late: the mate lands next move anyway.",
+      "Qxh7# — queen captures on h7 and mates, protected by the lifted rook on h3. The rook never even needed to capture — its whole job was to guard h7 from h3. That is the rook lift.",
+    ],
+  },
+  {
+    id: "demo-mates-pawnstorms",
+    lesson: "checkmate-patterns",
+    afterHeading: "Mating attack ideas",
+    title: "Opposite-side castling: the pawn-storm race",
+    startFen: "5rk1/ppp2ppp/8/8/8/8/PPP2PPP/2KR4 w - - 0 1",
+    moves: ["f4", "b5", "f5", "b4", "g4", "a6", "g5", "b3", "h4", "bxc2"],
+    captions: caps(["f4", "b5", "f5", "b4", "g4", "a6", "g5", "b3", "h4", "bxc2"], "Opposite-side castling pawn storms: White castled queenside (Kc1), Black kingside (Kg8). Each side storms the wing where the enemy king sits — it becomes a race to open lines first. Press Play.", {
+      1: "f4! — White's kingside storm begins (f4-f5 next), heading for the king on g8.",
+      2: "b5! — Black's queenside storm begins (b5-b4-b3), heading for the king on c1. A race!",
+      9: "h4! — White's storm reaches h4; g5 already attacks f6/h6. One more push and the g-file opens.",
+      10: "bxc2! — Black's storm lands the blow first in this demo: pawn captures on c2, right beside the white king — the c-file and dark squares around Kc1 are torn open. In opposite-side castling, the side that opens lines first usually wins the race.",
+    }),
+  },
+  {
+    id: "demo-mates-attackers",
+    lesson: "checkmate-patterns",
+    afterHeading: "Mating attack ideas",
+    title: "Count attackers vs defenders: open lines decide",
+    startFen: "r5k1/5ppp/8/8/8/8/3Q1PPP/3R2K1 w - - 0 1",
+    moves: ["Qd8+", "Rxd8", "Rxd8#"],
+    captions: [
+      "The general rule: open lines + more attackers than defenders around the king = mate. Count on d8: White has TWO attackers batteryed on the open d-file (Qd1 + Rd1); Black has ONE defender (Ra8). 2 vs 1 — White wins the square.",
+      "Qd8+! — first attacker offers itself on d8. The sole defender must capture.",
+      "Rxd8 — the only defender recaptures... and is now alone against the second attacker.",
+      "Rxd8# — second attacker recaptures: 2 attackers beat 1 defender on the decisive square, and the pawn shield (f7/g7/h7) leaves the king nowhere to run. Always count before you sacrifice.",
     ],
   },
 ];

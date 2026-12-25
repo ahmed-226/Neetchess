@@ -28,7 +28,7 @@ function toDemo(op: Opening): LessonDemo {
 
 const LEVELS: ("All" | OpeningLevel)[] = ["All", "L1", "L2", "L3", "L4"];
 
-/** Interactive explorer for the 33-line catalogue in `05-openings.md` §4. */
+/** Interactive explorer for the 33-line catalogue in `05-openings.md` section 4. */
 export default function OpeningExplorer() {
   const [level, setLevel] = useState<(typeof LEVELS)[number]>("All");
   const [selectedId, setSelectedId] = useState(OPENINGS[0].id);

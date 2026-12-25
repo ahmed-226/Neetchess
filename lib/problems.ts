@@ -525,7 +525,7 @@ export const ALL_THEMES: string[] = Array.from(
   new Set(PROBLEMS.flatMap((p) => p.themes)),
 ).sort();
 
-/** Difficulty band label from a puzzle rating (see file 08 §3). */
+/** Difficulty band label from a puzzle rating (see file 08 section 3). */
 export function levelForRating(rating: number): string {
   if (rating < 800) return "L0";
   if (rating < 1200) return "L1";

@@ -1,5 +1,5 @@
 /**
- * Opening catalogue from `05-openings.md` §4 (lines machine-validated there,
+ * Opening catalogue from `05-openings.md` section 4 (lines machine-validated there,
  * and re-verified here by `npm run verify`). Used by the interactive
  * Opening Explorer in the Openings lesson.
  */
